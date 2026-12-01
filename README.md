@@ -96,9 +96,9 @@
 ###
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Farhan0140/Farhan0140/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Farhan0140/Farhan0140/output/github-snake.svg" />
-  <img alt="github-snake" src="https://raw.githubusercontent.com/Farhan0140/Farhan0140/output/github-snake.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Farhan0140/Farhan0140/main/assets/contribution-city-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Farhan0140/Farhan0140/main/assets/contribution-city-light.svg" />
+  <img alt="Contribution City" width="100%" src="https://raw.githubusercontent.com/Farhan0140/Farhan0140/main/assets/contribution-city-light.svg" />
 </picture>
 
 ###
