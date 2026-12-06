@@ -1,6 +1,6 @@
 """Builds animated SVGs (3D contribution city + project map) from live GitHub data.
 Env: GH_USER (default Farhan0140), GH_TOKEN, OUT_DIR (default assets), MOCK=1 for offline test."""
-import os, json, math, random, base64, datetime, urllib.request, colorsys
+import os, re, json, math, random, base64, datetime, textwrap, urllib.request, colorsys
 
 USER = os.environ.get('GH_USER', 'Farhan0140')
 TOKEN = os.environ.get('GH_TOKEN', '')
@@ -12,7 +12,8 @@ contributionsCollection{contributionCalendar{totalContributions weeks{contributi
 repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,orderBy:{field:STARGAZERS,direction:DESC}){
 nodes{name stargazerCount primaryLanguage{name} repositoryTopics(first:5){nodes{topic{name}}}}}
 all:repositories(ownerAffiliations:OWNER,privacy:PUBLIC){totalCount}
-recent:repositories(first:1,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,orderBy:{field:PUSHED_AT,direction:DESC}){nodes{name}}}}"""
+recent:repositories(first:1,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,orderBy:{field:PUSHED_AT,direction:DESC}){nodes{name}}
+pinned:pinnedItems(first:6,types:REPOSITORY){nodes{... on Repository{name description stargazerCount forkCount url pushedAt primaryLanguage{name}}}}}}"""
 
 def fetch():
     if os.environ.get('MOCK'):
@@ -41,7 +42,7 @@ def mock():
     repos = [{'name': 'repo%d' % i, 'stargazerCount': rnd.choice([0, 1, 2, 3]), 'primaryLanguage': ({'name': langs[i % 8]} if langs[i % 8] else None),
               'repositoryTopics': {'nodes': []}} for i in range(24)]
     tot = sum(x['contributionCount'] for w in weeks for x in w['contributionDays'])
-    return {'avatar': '', 'name': '__Farhan_Nadim____', 'followers': {'totalCount': 12}, 'all': {'totalCount': 33}, 'recent': {'nodes': [{'name': 'Arcade_Test'}]}, 'contributionsCollection': {'contributionCalendar': {'totalContributions': tot, 'weeks': weeks}},
+    return {'avatar': '', 'name': '__Farhan_Nadim____', 'followers': {'totalCount': 12}, 'all': {'totalCount': 33}, 'recent': {'nodes': [{'name': 'Arcade_Test'}]}, 'pinned': {'nodes': [{'name': n, 'description': 'A short sample description for the %s project that wraps nicely across lines.' % n, 'stargazerCount': i, 'forkCount': i % 2, 'url': 'https://github.com/Farhan0140/' + n, 'pushedAt': '2026-12-01T00:00:00Z', 'primaryLanguage': {'name': l}} for i, (n, l) in enumerate([('Arcade_Test', 'JavaScript'), ('XPSC', 'C++'), ('Django-Blog', 'Python'), ('CSE-Lab-Courses', 'HTML'), ('Frontend', 'TypeScript'), ('Go-API', 'Go')])]}, 'contributionsCollection': {'contributionCalendar': {'totalContributions': tot, 'weeks': weeks}},
             'repositories': {'nodes': repos}}
 
 # ---------------- shared theme ----------------
@@ -243,9 +244,80 @@ def card(mode, u):
 <g transform="translate(672 45)"><g><animateTransform attributeName="transform" type="rotate" values="-22;28;-22" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" keyTimes="0;.5;1"/><path d="M0,-12 L4,0 L-4,0z" class="rd"/><path d="M0,12 L4,0 L-4,0z" class="tx" opacity=".55"/></g></g>
 </svg>''' % (esc(name), pick(mode, css), grid, fs, esc(name), tag, fol, nrepo, stars, face)
 
+# ---------------- pinned project cards (periodic-table theme) ----------------
+PT = {'dark': dict(a='#0f1330', b='#080a1c', bd='#252c55', gl='#2a3266', tx='#e8ecff', mu='#8e97c4', ac='#22d3ee', c0='#fb923c', c1='#f472b6', c2='#34d399', c3='#60a5fa', fo='.14'),
+      'light': dict(a='#fbfcff', b='#e9eefb', bd='#c9d3ee', gl='#c7d1ee', tx='#141a3a', mu='#5d6797', ac='#0891b2', c0='#ea580c', c1='#db2777', c2='#059669', c3='#2563eb', fo='.10')}
+WEB = {'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Vue', 'Svelte'}; SYS = {'C', 'C++', 'Go', 'Rust', 'Java', 'C#', 'Swift', 'Kotlin', 'Dart'}; DATA = {'Python', 'Jupyter Notebook', 'Shell', 'PLpgSQL', 'TSQL', 'R'}
+def symbol(name):
+    p = [x for x in re.split(r'[_\-\s.]+|(?<=[a-z])(?=[A-Z])', name) if x]
+    if not p: return 'Rp'
+    if len(p) > 1: return p[0][0].upper() + p[1][0].lower()
+    return p[0][0].upper() + (p[0][1].lower() if len(p[0]) > 1 else '')
+
+def pin_card(mode, r, i):
+    lang = (r['primaryLanguage'] or {}).get('name') or 'Code'
+    g = 'c0' if lang in WEB else 'c1' if lang in SYS else 'c2' if lang in DATA else 'c3'
+    desc = r.get('description') or 'No description yet.'
+    lines = textwrap.wrap(desc, 56)
+    if len(lines) > 2: lines = lines[:2]; lines[1] = lines[1].rstrip('.,;: ')[:54] + '\u2026'
+    name = r['name'] if len(r['name']) <= 22 else r['name'][:21] + '\u2026'
+    nfs = 17 if len(name) <= 16 else 14
+    sym = symbol(r['name'])
+    def css(t):
+        T = PT[t]; return '.s1{stop-color:%s}.s2{stop-color:%s}.bd{stroke:%s}.gl{stroke:%s}.tx{fill:%s}.mu{fill:%s}.ac{fill:%s}.g{color:%s}.tl{fill-opacity:%s}.sc{stop-color:%s}' % (T['a'], T['b'], T['bd'], T['gl'], T['tx'], T['mu'], T['ac'], T[g], T['fo'], T['ac'])
+    ds = ''.join('<text x="22" y="%d" class="tx" font-size="12" opacity=".85">%s</text>' % (122 + k * 16, esc(l)) for k, l in enumerate(lines))
+    return '''<svg xmlns="http://www.w3.org/2000/svg" width="100%%" viewBox="0 0 380 172" role="img" aria-label="Pinned project %s">
+<style>%s text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset="1"/></linearGradient>
+<pattern id="gp" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" class="gl" stroke-width=".6" opacity=".5"/></pattern>
+<linearGradient id="sc" x1="0" y1="0" x2="1" y2="0"><stop class="sc" offset="0" stop-opacity="0"/><stop class="sc" offset=".5" stop-opacity=".25"/><stop class="sc" offset="1" stop-opacity="0"/></linearGradient>
+<clipPath id="cc"><rect x="0" y="0" width="380" height="172" rx="14"/></clipPath></defs>
+<rect x=".5" y=".5" width="379" height="171" rx="14" fill="url(#bg)" class="bd" stroke-width="1"/>
+<rect x=".5" y=".5" width="379" height="171" rx="14" fill="url(#gp)"/>
+<g class="g"><text x="22" y="27" class="mu m" font-size="10" letter-spacing="1.5">No. %02d</text>
+<circle cx="%d" cy="23" r="3.5" fill="currentColor"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" repeatCount="indefinite"/></circle>
+<text x="358" y="27" text-anchor="end" class="mu m" font-size="10">%s</text>
+<rect x="22" y="40" width="58" height="58" rx="10" fill="currentColor" class="tl" stroke="currentColor" stroke-width="1.6"><animate attributeName="stroke-opacity" values=".45;1;.45" dur="3.2s" repeatCount="indefinite"/></rect>
+<text x="51" y="78" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor" class="m">%s</text></g>
+<text x="94" y="64" class="tx" font-size="%d" font-weight="800">%s</text>
+<text x="94" y="84" class="mu m" font-size="10.5">%s</text>
+%s
+<text x="22" y="160" class="ac m" font-size="11" font-weight="700">\u2605 %d</text>
+<text x="70" y="160" class="mu m" font-size="11">%d fork%s</text>
+<text x="358" y="160" text-anchor="end" class="mu m" font-size="10">pushed %s</text>
+<g clip-path="url(#cc)"><rect y="0" width="70" height="172" fill="url(#sc)"><animateTransform attributeName="transform" type="translate" values="-70 0;380 0" dur="%.1fs" begin="-%.1fs" repeatCount="indefinite"/></rect></g>
+</svg>''' % (esc(r['name']), pick(mode, css), i + 1, 358 - 8 - len(lang) * 6 - 4, esc(lang), esc(sym), nfs, esc(name), esc(lang), ds, r['stargazerCount'], r['forkCount'], '' if r['forkCount'] == 1 else 's', (r.get('pushedAt') or '')[:10], 5 + i * .4, i * 1.1)
+
+def pinned_files(u):
+    pins = [n for n in u['pinned']['nodes'] if n]
+    nodes = pins[:6] or u['repositories']['nodes'][:6]
+    print('pinned repos found:', [n['name'] for n in pins] or 'NONE (fallback: top starred)')
+    for i, r in enumerate(nodes):
+        for m in ('auto', 'dark', 'light'):
+            open(os.path.join(OUT, 'pin-%d%s.svg' % (i + 1, '' if m == 'auto' else '-' + m)), 'w', encoding='utf-8').write(pin_card(m, r, i))
+    for j in range(len(nodes) + 1, 7):
+        for m in ('', '-dark', '-light'):
+            p = os.path.join(OUT, 'pin-%d%s.svg' % (j, m))
+            if os.path.exists(p): os.remove(p)
+    return nodes
+
+def update_readme(nodes):
+    path = os.environ.get('README', 'README.md')
+    if not os.path.exists(path): return
+    t = open(path, encoding='utf-8').read(); a, b = '<!--PINNED:START-->', '<!--PINNED:END-->'
+    if a not in t or b not in t: print('README markers not found, skipped'); return
+    base = os.environ.get('ASSETS_URL', 'assets'); cells = []
+    for i, r in enumerate(nodes):
+        n = 'pin-%d' % (i + 1)
+        cells.append('<td width="50%%"><a href="%s"><picture><source media="(prefers-color-scheme: dark)" srcset="%s/%s-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="%s/%s-light.svg"/><img alt="%s" width="100%%" src="%s/%s-light.svg"/></picture></a></td>' % (r['url'], base, n, base, n, esc(r['name']), base, n))
+    rows = ''.join('<tr>%s</tr>' % ''.join(cells[k:k + 2]) for k in range(0, len(cells), 2))
+    block = a + '\n<table>' + rows + '</table>\n' + b
+    open(path, 'w', encoding='utf-8').write(t[:t.index(a)] + block + t[t.index(b) + len(b):])
+
 if __name__ == '__main__':
     u = fetch(); os.makedirs(OUT, exist_ok=True)
     for name, fn in (('contribution-city', city), ('project-map', pmap), ('profile-card', card)):
         for m in ('auto', 'dark', 'light'):
             open(os.path.join(OUT, name + ('' if m == 'auto' else '-' + m) + '.svg'), 'w', encoding='utf-8').write(fn(m, u))
+    update_readme(pinned_files(u))
     print('done', OUT)
