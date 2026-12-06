@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 770 230" role="img" aria-label="Portfolio website: Farhan Nadim">
+<style>.s1{stop-color:#0f1330}.s2{stop-color:#080a1c}.bd{stroke:#252c55}.gl{stroke:#2a3266}.tx{fill:#e8ecff}.mu{fill:#8e97c4}.ac{fill:#22d3ee}.ab{fill:#04141a}.g{color:#fb923c}.tl{fill-opacity:.14}.sc{stop-color:#22d3ee}.pl{fill:#161c42;stroke:#252c55} text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.bt{transform-box:fill-box;transform-origin:50% 50%;animation:bp 2.4s ease-in-out infinite}@keyframes bp{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset="1"/></linearGradient>
+<pattern id="gp" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" class="gl" stroke-width=".6" opacity=".5"/></pattern>
+<linearGradient id="sc" x1="0" y1="0" x2="1" y2="0"><stop class="sc" offset="0" stop-opacity="0"/><stop class="sc" offset=".5" stop-opacity=".22"/><stop class="sc" offset="1" stop-opacity="0"/></linearGradient>
+<clipPath id="cc"><rect width="770" height="230" rx="16"/></clipPath></defs>
+<rect x=".5" y=".5" width="769" height="229" rx="16" fill="url(#bg)" class="bd" stroke-width="1"/>
+<rect x=".5" y=".5" width="769" height="229" rx="16" fill="url(#gp)"/>
+<path d="M0.5,44 H769.5" class="bd" stroke-width="1" fill="none"/>
+<circle cx="28" cy="22" r="5" fill="#ef4444"/><circle cx="46" cy="22" r="5" fill="#f59e0b"/><circle cx="64" cy="22" r="5" fill="#22c55e"/>
+<rect x="90" y="9" width="470" height="26" rx="13" class="pl" stroke-width="1"/>
+<text x="106" y="26" class="mu m" font-size="11.5">https://portfolio-ten-xi-f5y73tieib.vercel.app</text>
+<rect x="590" y="9" width="152" height="26" rx="13" class="pl" stroke-width="1"/>
+<circle cx="607" cy="22" r="4" fill="#22c55e"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="618" y="26" class="tx m" font-size="11" font-weight="700">LIVE · 314ms</text>
+<g class="g"><rect x="30" y="72" width="82" height="82" rx="14" fill="currentColor" class="tl" stroke="currentColor" stroke-width="1.8"><animate attributeName="stroke-opacity" values=".45;1;.45" dur="3.2s" repeatCount="indefinite"/></rect>
+<text x="71" y="125" text-anchor="middle" font-size="36" font-weight="800" fill="currentColor" class="m">Pf</text>
+<text x="40" y="88" class="mu m" font-size="9">No.01</text></g>
+<text x="132" y="98" class="tx" font-size="28" font-weight="800">Farhan Nadim</text>
+<text x="132" y="122" class="ac" font-size="14.5" font-weight="700">Software Engineer in the making</text>
+<text x="132" y="150" class="tx" font-size="12.5" opacity=".85">CSE student and future software engineer. I build IoT projects, ship web apps</text><text x="132" y="167" class="tx" font-size="12.5" opacity=".85">with Go, Django and React, and have solved 700+ competitive programming</text><text x="132" y="184" class="tx" font-size="12.5" opacity=".85">problems.</text>
+<g class="bt"><rect x="560" y="176" width="182" height="38" rx="19" class="ac"/><text x="651" y="200" text-anchor="middle" class="ab" font-size="13" font-weight="800">Visit portfolio →</text></g>
+<text x="132" y="212" class="mu m" font-size="10">PORTFOLIO · checked 2026-12-06</text>
+<g clip-path="url(#cc)"><rect y="0" width="90" height="230" fill="url(#sc)"><animateTransform attributeName="transform" type="translate" values="-90 0;770 0" dur="6s" repeatCount="indefinite"/></rect></g>
+</svg>
