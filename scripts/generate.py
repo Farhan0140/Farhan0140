@@ -302,10 +302,13 @@ def pinned_files(u):
     return nodes
 
 def update_readme(nodes):
-    path = os.environ.get('README', 'README.md')
-    if not os.path.exists(path): return
+    path = os.environ.get('README', '')
+    if not path:
+        found = [f for f in os.listdir('.') if f.lower() in ('readme.md', 'readme.markdown')]
+        path = found[0] if found else 'README.md'
+    if not os.path.exists(path): print('README not found in', os.getcwd()); return
     t = open(path, encoding='utf-8').read(); a, b = '<!--PINNED:START-->', '<!--PINNED:END-->'
-    if a not in t or b not in t: print('README markers not found, skipped'); return
+    if a not in t or b not in t: print('README markers not found in', path, '- skipped'); return
     base = os.environ.get('ASSETS_URL', 'assets'); cells = []
     for i, r in enumerate(nodes):
         n = 'pin-%d' % (i + 1)
@@ -313,6 +316,7 @@ def update_readme(nodes):
     rows = ''.join('<tr>%s</tr>' % ''.join(cells[k:k + 2]) for k in range(0, len(cells), 2))
     block = a + '\n<table>' + rows + '</table>\n' + b
     open(path, 'w', encoding='utf-8').write(t[:t.index(a)] + block + t[t.index(b) + len(b):])
+    print('README updated:', path)
 
 if __name__ == '__main__':
     u = fetch(); os.makedirs(OUT, exist_ok=True)
