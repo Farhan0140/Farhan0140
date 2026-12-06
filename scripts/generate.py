@@ -1,6 +1,6 @@
 """Builds animated SVGs (3D contribution city + project map) from live GitHub data.
 Env: GH_USER (default Farhan0140), GH_TOKEN, OUT_DIR (default assets), MOCK=1 for offline test."""
-import os, re, json, math, random, base64, datetime, textwrap, urllib.request, colorsys
+import os, re, time, html as htmllib, json, math, random, base64, datetime, textwrap, urllib.request, colorsys
 
 USER = os.environ.get('GH_USER', 'Farhan0140')
 TOKEN = os.environ.get('GH_TOKEN', '')
@@ -318,10 +318,122 @@ def update_readme(nodes):
     open(path, 'w', encoding='utf-8').write(t[:t.index(a)] + block + t[t.index(b) + len(b):])
     print('README updated:', path)
 
+# ---------------- portfolio card (live link) ----------------
+PORTFOLIO_URL = os.environ.get('PORTFOLIO_URL', 'https://portfolio-ten-xi-f5y73tieib.vercel.app/')
+def probe(url):
+    if os.environ.get('MOCK'): return dict(live=True, ms=142, html='')
+    t = time.time()
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'svg-updater'}), timeout=20)
+        return dict(live=200 <= r.status < 400, ms=int((time.time() - t) * 1000), html=r.read(400000).decode('utf-8', 'ignore'))
+    except Exception as e:
+        print('portfolio probe failed:', e); return dict(live=False, ms=0, html='')
+
+def portfolio_info():
+    p = probe(PORTFOLIO_URL); h = p['html']
+    ti = re.search(r'<title>(.*?)</title>', h, re.S | re.I); de = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']', h, re.S | re.I)
+    title = htmllib.unescape(ti.group(1).strip()) if ti else 'Farhan Nadim \u2014 Software Engineer in the making'
+    parts = re.split(r'\s[\u2014\-|]\s', title, 1)
+    return dict(name=parts[0], tagline=parts[1] if len(parts) > 1 else 'Portfolio',
+                desc=htmllib.unescape(de.group(1).strip()) if de else 'CSE student building IoT projects and web apps with Go, Django and React.',
+                url=PORTFOLIO_URL, live=p['live'], ms=p['ms'])
+
+def portfolio_card(mode, f):
+    T = {'dark': dict(a='#0f1330', b='#080a1c', bd='#252c55', gl='#2a3266', tx='#e8ecff', mu='#8e97c4', ac='#22d3ee', ab='#04141a', c='#fb923c', pill='#161c42', fo='.14'),
+         'light': dict(a='#fbfcff', b='#e9eefb', bd='#c9d3ee', gl='#c7d1ee', tx='#141a3a', mu='#5d6797', ac='#0891b2', ab='#ffffff', c='#ea580c', pill='#eef2fc', fo='.10')}
+    def css(t):
+        k = T[t]; return '.s1{stop-color:%s}.s2{stop-color:%s}.bd{stroke:%s}.gl{stroke:%s}.tx{fill:%s}.mu{fill:%s}.ac{fill:%s}.ab{fill:%s}.g{color:%s}.tl{fill-opacity:%s}.sc{stop-color:%s}.pl{fill:%s;stroke:%s}' % (k['a'], k['b'], k['bd'], k['gl'], k['tx'], k['mu'], k['ac'], k['ab'], k['c'], k['fo'], k['ac'], k['pill'], k['bd'])
+    lines = textwrap.wrap(f['desc'], 78)[:3]
+    if len(textwrap.wrap(f['desc'], 78)) > 3: lines[2] = lines[2][:75].rstrip('.,;: ') + '\u2026'
+    ds = ''.join('<text x="132" y="%d" class="tx" font-size="12.5" opacity=".85">%s</text>' % (150 + i * 17, esc(l)) for i, l in enumerate(lines))
+    disp = re.sub(r'^https?://', '', f['url']).rstrip('/'); disp = disp if len(disp) <= 54 else disp[:53] + '\u2026'
+    col = '#22c55e' if f['live'] else '#ef4444'; stat = ('LIVE \u00b7 %dms' % f['ms']) if f['live'] else 'OFFLINE'
+    nm = f['name'] if len(f['name']) <= 20 else f['name'][:19] + '\u2026'
+    return '''<svg xmlns="http://www.w3.org/2000/svg" width="100%%" viewBox="0 0 770 230" role="img" aria-label="Portfolio website: %s">
+<style>%s text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.bt{transform-box:fill-box;transform-origin:50%% 50%%;animation:bp 2.4s ease-in-out infinite}@keyframes bp{0%%,100%%{transform:scale(1)}50%%{transform:scale(1.045)}}</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset="1"/></linearGradient>
+<pattern id="gp" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" class="gl" stroke-width=".6" opacity=".5"/></pattern>
+<linearGradient id="sc" x1="0" y1="0" x2="1" y2="0"><stop class="sc" offset="0" stop-opacity="0"/><stop class="sc" offset=".5" stop-opacity=".22"/><stop class="sc" offset="1" stop-opacity="0"/></linearGradient>
+<clipPath id="cc"><rect width="770" height="230" rx="16"/></clipPath></defs>
+<rect x=".5" y=".5" width="769" height="229" rx="16" fill="url(#bg)" class="bd" stroke-width="1"/>
+<rect x=".5" y=".5" width="769" height="229" rx="16" fill="url(#gp)"/>
+<path d="M0.5,44 H769.5" class="bd" stroke-width="1" fill="none"/>
+<circle cx="28" cy="22" r="5" fill="#ef4444"/><circle cx="46" cy="22" r="5" fill="#f59e0b"/><circle cx="64" cy="22" r="5" fill="#22c55e"/>
+<rect x="90" y="9" width="470" height="26" rx="13" class="pl" stroke-width="1"/>
+<text x="106" y="26" class="mu m" font-size="11.5">https://%s</text>
+<rect x="590" y="9" width="152" height="26" rx="13" class="pl" stroke-width="1"/>
+<circle cx="607" cy="22" r="4" fill="%s"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="618" y="26" class="tx m" font-size="11" font-weight="700">%s</text>
+<g class="g"><rect x="30" y="72" width="82" height="82" rx="14" fill="currentColor" class="tl" stroke="currentColor" stroke-width="1.8"><animate attributeName="stroke-opacity" values=".45;1;.45" dur="3.2s" repeatCount="indefinite"/></rect>
+<text x="71" y="125" text-anchor="middle" font-size="36" font-weight="800" fill="currentColor" class="m">Pf</text>
+<text x="40" y="88" class="mu m" font-size="9">No.01</text></g>
+<text x="132" y="98" class="tx" font-size="28" font-weight="800">%s</text>
+<text x="132" y="122" class="ac" font-size="14.5" font-weight="700">%s</text>
+%s
+<g class="bt"><rect x="560" y="176" width="182" height="38" rx="19" class="ac"/><text x="651" y="200" text-anchor="middle" class="ab" font-size="13" font-weight="800">Visit portfolio \u2192</text></g>
+<text x="132" y="212" class="mu m" font-size="10">PORTFOLIO \u00b7 checked %s</text>
+<g clip-path="url(#cc)"><rect y="0" width="90" height="230" fill="url(#sc)"><animateTransform attributeName="transform" type="translate" values="-90 0;770 0" dur="6s" repeatCount="indefinite"/></rect></g>
+</svg>''' % (esc(f['name']), pick(mode, css), esc(disp), col, stat, esc(nm), esc(f['tagline']), ds, TODAY)
+
+# ---------------- portfolio terminal card (retro terminal theme) ----------------
+def portfolio_terminal(mode, f):
+    T = {'dark': dict(bg='#070b09', bar='#0f1a13', bd='#14532d', pr='#4ade80', cm='#e6fff0', nm='#fbbf24', tg='#22d3ee', ds='#8fae9c', mu='#5f7d6c', sl='#4ade80'),
+         'light': dict(bg='#f4f1e8', bar='#e8e3d2', bd='#cfc9b8', pr='#166534', cm='#1c1917', nm='#b45309', tg='#0e7490', ds='#57534e', mu='#78716c', sl='#166534')}
+    def css(t):
+        k = T[t]; return '.bg{fill:%s}.bar{fill:%s}.bd{stroke:%s}.pr{fill:%s}.cm{fill:%s}.nm{fill:%s}.tg{fill:%s}.ds{fill:%s}.mu{fill:%s}.sl{fill:%s}.bn{stroke:%s}' % (k['bg'], k['bar'], k['bd'], k['pr'], k['cm'], k['nm'], k['tg'], k['ds'], k['mu'], k['sl'], k['pr'])
+    host = re.sub(r'^https?://', '', f['url']).rstrip('/'); host = host if len(host) <= 40 else host[:39] + '\u2026'
+    status = ('HTTP/2 200  \u25cf  LIVE  %dms' % f['ms']) if f['live'] else 'unreachable  \u25cf  OFFLINE'
+    desc = textwrap.wrap(f['desc'], 86)[:2]
+    if len(textwrap.wrap(f['desc'], 86)) > 2: desc[1] = desc[1][:83].rstrip('.,;: ') + '\u2026'
+    items = [('cmd', '$ ', 'whoami', None), ('out', '', f['name'], 'nm'), ('cmd', '$ ', 'cat role.txt', None), ('out', '', f['tagline'], 'tg'),
+             ('cmd', '$ ', 'curl -sI ' + host, None), ('out', '', status, 'st'), ('cmd', '$ ', 'cat about.md', None)] + [('out', '', d, 'ds') for d in desc]
+    CW, FS, LH, Y0 = 7.8, 13, 22, 82
+    t = .5; tl = []
+    for kind, pre, txt, cls in items:
+        n = len(pre) + len(txt); dt = .05 if kind == 'cmd' else .014; tl.append((t, dt, n)); t += n * dt + (.35 if kind == 'cmd' else .22)
+    tfin = t; TT = t + 5.5
+    body = []; defs = []
+    for i, ((kind, pre, txt, cls), (st, dt, n)) in enumerate(zip(items, tl)):
+        y = Y0 + i * LH; vals = ['0'] + ['%.1f' % (k * CW) for k in range(1, n + 1)]; kts = ['0'] + ['%.4f' % ((st + (k - 1) * dt) / TT) for k in range(1, n + 1)]
+        defs.append('<clipPath id="k%d"><rect x="24" y="%d" width="0" height="%d"><animate attributeName="width" calcMode="discrete" dur="%.1fs" repeatCount="indefinite" values="%s" keyTimes="%s"/></rect></clipPath>' % (i, y - 15, LH, TT, ';'.join(vals), ';'.join(kts)))
+        c = ('cm' if kind == 'cmd' else cls if cls != 'st' else None); fill = '' if c else ' fill="%s"' % ('#22c55e' if f['live'] else '#ef4444')
+        w = ' font-weight="700"' if cls in ('nm', 'tg', 'st') else ''
+        inner = ('<tspan class="pr">%s</tspan>' % esc(pre) if pre else '') + '<tspan%s%s>%s</tspan>' % (' class="%s"' % c if c else '', fill, esc(txt))
+        body.append('<g clip-path="url(#k%d)"><text x="24" y="%d" xml:space="preserve" class="m" font-size="%d" textLength="%.1f" lengthAdjust="spacing"%s>%s</text></g>' % (i, y, FS, n * CW, w, inner))
+    yf = Y0 + len(items) * LH; H = yf + 34
+    fin = ('<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="%.1fs" repeatCount="indefinite" values="0;1" keyTimes="0;%.4f"/>'
+           '<text x="24" y="%d" class="m pr" font-size="13" xml:space="preserve">$ </text>'
+           '<rect x="%.1f" y="%d" width="8" height="16" class="sl"><animate attributeName="opacity" calcMode="discrete" values="1;0" dur="1s" repeatCount="indefinite"/></rect>'
+           '<g class="bt"><rect x="548" y="%d" width="198" height="30" rx="6" fill="none" class="bn" stroke-width="1.5"/><text x="647" y="%d" text-anchor="middle" class="m pr" font-size="12" font-weight="700">[ \u21b5 visit portfolio ]</text></g></g>'
+           % (TT, tfin / TT, yf, 24 + 2 * CW, yf - 13, yf - 20, yf - 1))
+    return '''<svg xmlns="http://www.w3.org/2000/svg" width="100%%" viewBox="0 0 770 %d" role="img" aria-label="Portfolio website terminal card: %s">
+<style>%s .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.bt{transform-box:fill-box;transform-origin:50%% 50%%;animation:bp 2s ease-in-out infinite}@keyframes bp{0%%,100%%{transform:scale(1)}50%%{transform:scale(1.05)}}</style>
+<defs>%s<pattern id="sl2" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" class="pr" opacity=".07"/></pattern></defs>
+<rect x=".5" y=".5" width="769" height="%d" rx="12" class="bg bd" stroke-width="1.2"/>
+<path d="M.5,12.5 a12,12 0 0 1 12,-12 H757.5 a12,12 0 0 1 12,12 V44 H.5z" class="bar"/><path d="M.5,44 H769.5" class="bd" stroke-width="1" fill="none"/>
+<circle cx="26" cy="22" r="5.5" fill="#ef4444"/><circle cx="46" cy="22" r="5.5" fill="#f59e0b"/><circle cx="66" cy="22" r="5.5" fill="#22c55e"/>
+<text x="385" y="26" text-anchor="middle" class="mu" font-size="11.5">%s@portfolio: ~/web</text>
+<text x="746" y="26" text-anchor="end" class="mu" font-size="10">checked %s</text>
+%s
+%s
+<rect x=".5" y="45" width="769" height="%d" fill="url(#sl2)"/>
+</svg>''' % (H, esc(f['name']), pick(mode, css), ''.join(defs), H - 1, esc(f['name'].split()[0].lower()), TODAY, '\n'.join(body), fin, H - 46)
+
+def portfolio_files():
+    f = portfolio_info()
+    print('portfolio:', f['url'], 'LIVE' if f['live'] else 'OFFLINE', f['ms'], 'ms')
+    for m in ('auto', 'dark', 'light'):
+        open(os.path.join(OUT, 'portfolio-card%s.svg' % ('' if m == 'auto' else '-' + m)), 'w', encoding='utf-8').write(portfolio_card(m, f))
+        open(os.path.join(OUT, 'portfolio-terminal%s.svg' % ('' if m == 'auto' else '-' + m)), 'w', encoding='utf-8').write(portfolio_terminal(m, f))
+    return f
+
 if __name__ == '__main__':
     u = fetch(); os.makedirs(OUT, exist_ok=True)
     for name, fn in (('contribution-city', city), ('project-map', pmap), ('profile-card', card)):
         for m in ('auto', 'dark', 'light'):
             open(os.path.join(OUT, name + ('' if m == 'auto' else '-' + m) + '.svg'), 'w', encoding='utf-8').write(fn(m, u))
     update_readme(pinned_files(u))
+    portfolio_files()
     print('done', OUT)
