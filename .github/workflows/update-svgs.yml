@@ -1,0 +1,33 @@
+name: Update SVGs
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # every day at 00:00 UTC (6:00 AM in Bangladesh)
+  workflow_dispatch:       # lets you run it manually from the Actions tab
+  push:
+    branches: [main]
+    paths: ["scripts/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate SVGs
+        env:
+          GH_USER: Farhan0140
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          OUT_DIR: assets
+        run: python scripts/generate.py
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || (git commit -m "chore: update SVGs" && git push)
