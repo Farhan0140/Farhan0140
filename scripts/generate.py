@@ -7,10 +7,12 @@ TOKEN = os.environ.get('GH_TOKEN', '')
 OUT = os.environ.get('OUT_DIR', 'assets')
 TODAY = datetime.date.today().isoformat()
 
-QUERY = """query($login:String!){user(login:$login){avatarUrl(size:160)
+QUERY = """query($login:String!){user(login:$login){name login avatarUrl(size:160) followers{totalCount}
 contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount weekday}}}}
 repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,orderBy:{field:STARGAZERS,direction:DESC}){
-nodes{name stargazerCount primaryLanguage{name} repositoryTopics(first:5){nodes{topic{name}}}}}}}"""
+nodes{name stargazerCount primaryLanguage{name} repositoryTopics(first:5){nodes{topic{name}}}}}
+all:repositories(ownerAffiliations:OWNER,privacy:PUBLIC){totalCount}
+recent:repositories(first:1,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,orderBy:{field:PUSHED_AT,direction:DESC}){nodes{name}}}}"""
 
 def fetch():
     if os.environ.get('MOCK'):
@@ -39,7 +41,7 @@ def mock():
     repos = [{'name': 'repo%d' % i, 'stargazerCount': rnd.choice([0, 1, 2, 3]), 'primaryLanguage': ({'name': langs[i % 8]} if langs[i % 8] else None),
               'repositoryTopics': {'nodes': []}} for i in range(24)]
     tot = sum(x['contributionCount'] for w in weeks for x in w['contributionDays'])
-    return {'avatar': '', 'contributionsCollection': {'contributionCalendar': {'totalContributions': tot, 'weeks': weeks}},
+    return {'avatar': '', 'name': '__Farhan_Nadim____', 'followers': {'totalCount': 12}, 'all': {'totalCount': 33}, 'recent': {'nodes': [{'name': 'Arcade_Test'}]}, 'contributionsCollection': {'contributionCalendar': {'totalContributions': tot, 'weeks': weeks}},
             'repositories': {'nodes': repos}}
 
 # ---------------- shared theme ----------------
@@ -204,9 +206,46 @@ def pmap(mode, u):
 %s
 </svg>''' % (pick(mode, css), USER, TODAY, '\n'.join(sp), '\n'.join(lk), '\n'.join(dots), avatar, '\n'.join(nd), '\n'.join(lb) + ''.join(parts))
 
+# ---------------- profile card ----------------
+def esc(t): return str(t).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+def card(mode, u):
+    name = u.get('name') or USER
+    langs = {}
+    for r in u['repositories']['nodes']:
+        l = (r['primaryLanguage'] or {}).get('name')
+        if l: langs[l] = langs.get(l, 0) + 1
+    top = max(langs, key=langs.get) if langs else 'Software'
+    rec = u['recent']['nodes']; cur = rec[0]['name'] if rec else None
+    fol = u['followers']['totalCount']; nrepo = u['all']['totalCount']; stars = sum(r['stargazerCount'] for r in u['repositories']['nodes'])
+    tag = '%s developer.' % esc(top) + (' Working on <tspan class="rd" font-weight="700">%s</tspan> right now.' % esc(cur) if cur else '')
+    fs = 30 if len(name) <= 18 else max(18, 30 * 18 / len(name))
+    TH = {'light': dict(bg='#f6f0dd', gr='#e6dcbd', tx='#1e2a4a', mu='#5b6475', rd='#c0392b', cr='#fbf7ea'),
+          'dark': dict(bg='#161b2e', gr='#232a45', tx='#f3ead2', mu='#9aa3b8', rd='#e8604f', cr='#1d2440')}
+    def css(t):
+        T = TH[t]; return '.bg{fill:%s}.gr{stroke:%s}.tx{fill:%s}.mu{fill:%s}.rd{fill:%s}.rs{stroke:%s}.cr{fill:%s}' % (T['bg'], T['gr'], T['tx'], T['mu'], T['rd'], T['rd'], T['cr'])
+    grid = ''.join('M%d,0V200' % x for x in range(30, 720, 30)) + ''.join('M0,%dH720' % y for y in range(30, 200, 30))
+    face = '<image href="%s" x="584" y="68" width="88" height="88" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>' % u['avatar'] if u.get('avatar') else ''
+    return '''<svg xmlns="http://www.w3.org/2000/svg" width="100%%" viewBox="0 0 720 200" role="img" aria-label="Profile card for %s">
+<style>%s text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+<defs><clipPath id="av"><circle cx="628" cy="112" r="42"/></clipPath></defs>
+<rect width="720" height="200" rx="16" class="bg"/>
+<path d="%s" class="gr" stroke-width="1" fill="none" opacity=".7"/>
+<rect x="8" y="8" width="704" height="184" rx="12" fill="none" class="rs" stroke-width="1" stroke-dasharray="5 5" opacity=".4"><animate attributeName="stroke-dashoffset" values="0;-20" dur="3s" repeatCount="indefinite"/></rect>
+<g class="rd m" font-size="11" font-weight="700" letter-spacing="2"><path d="M44,40 l5,5 -5,5 -5,-5z" class="rd"><animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></path><text x="58" y="49" class="rd m">THE CARTOGRAPHER</text></g>
+<text x="38" y="96" class="tx" font-size="%.0f" font-weight="800">%s</text>
+<text x="38" y="124" class="mu" font-size="14">%s</text>
+<text x="38" y="161" class="mu m" font-size="11.5">%d followers · %d repositories · ★ %d stars</text>
+<circle cx="628" cy="112" r="46" fill="none" class="rs" stroke-width="4"><animate attributeName="r" values="46;48;46" dur="3s" repeatCount="indefinite"/></circle>
+<circle cx="628" cy="112" r="42" fill="#64748b"/>%s
+<text x="672" y="25" text-anchor="middle" class="mu m" font-size="7">N</text>
+<circle cx="672" cy="45" r="16" class="cr rs" stroke-width="1.2"/>
+<g transform="translate(672 45)"><g><animateTransform attributeName="transform" type="rotate" values="-22;28;-22" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" keyTimes="0;.5;1"/><path d="M0,-12 L4,0 L-4,0z" class="rd"/><path d="M0,12 L4,0 L-4,0z" class="tx" opacity=".55"/></g></g>
+</svg>''' % (esc(name), pick(mode, css), grid, fs, esc(name), tag, fol, nrepo, stars, face)
+
 if __name__ == '__main__':
     u = fetch(); os.makedirs(OUT, exist_ok=True)
-    for name, fn in (('contribution-city', city), ('project-map', pmap)):
+    for name, fn in (('contribution-city', city), ('project-map', pmap), ('profile-card', card)):
         for m in ('auto', 'dark', 'light'):
             open(os.path.join(OUT, name + ('' if m == 'auto' else '-' + m) + '.svg'), 'w', encoding='utf-8').write(fn(m, u))
     print('done', OUT)
