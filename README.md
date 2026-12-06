@@ -1,8 +1,19 @@
-<picture>
+## 🌐 Portfolio
+<a href="https://portfolio-ten-xi-f5y73tieib.vercel.app/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-terminal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/portfolio-terminal-light.svg" />
+    <img alt="Portfolio website" width="100%" src="assets/portfolio-terminal-light.svg" />
+  </picture>
+</a>
+
+
+
+<!-- <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Farhan0140/Farhan0140/main/assets/profile-card-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Farhan0140/Farhan0140/main/assets/profile-card-light.svg" />
   <img alt="Profile card" width="100%" src="https://raw.githubusercontent.com/Farhan0140/Farhan0140/main/assets/profile-card-light.svg" />
-</picture>
+</picture> -->
 
 <br>
 
