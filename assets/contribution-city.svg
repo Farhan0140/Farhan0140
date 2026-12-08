@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 480" role="img" aria-label="3D GitHub contribution graph: 444 contributions in the last year">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 480" role="img" aria-label="3D GitHub contribution graph: 454 contributions in the last year">
 <style>.ft{fill:rgb(212,244,238)}.c1t{fill:rgb(198,237,228)}.c2t{fill:rgb(145,231,205)}.c3t{fill:rgb(69,212,162)}.c4t{fill:rgb(24,173,119)}.c5t{fill:rgb(11,121,86)}.fr{fill:rgb(145,167,163)}.c1r{fill:rgb(135,162,156)}.c2r{fill:rgb(99,158,141)}.c3r{fill:rgb(47,145,111)}.c4r{fill:rgb(16,118,81)}.c5r{fill:rgb(7,83,59)}.fl{fill:rgb(114,131,128)}.c1l{fill:rgb(106,127,122)}.c2l{fill:rgb(78,124,110)}.c3l{fill:rgb(37,114,87)}.c4l{fill:rgb(13,93,64)}.c5l{fill:rgb(6,65,46)}.s1{stop-color:#ffffff}.s2{stop-color:#dff0ec}.bd{stroke:#9fd3c7}.tx{fill:#0b3b34}.mu{fill:#3f7a6f}.ac{fill:#0f9c86}@media (prefers-color-scheme:dark){.ft{fill:rgb(19,76,69)}.c1t{fill:rgb(26,99,91)}.c2t{fill:rgb(35,173,151)}.c3t{fill:rgb(49,229,206)}.c4t{fill:rgb(102,253,229)}.c5t{fill:rgb(165,255,246)}.fr{fill:rgb(13,52,47)}.c1r{fill:rgb(18,68,62)}.c2r{fill:rgb(24,118,104)}.c3r{fill:rgb(33,157,141)}.c4r{fill:rgb(70,173,157)}.c5r{fill:rgb(113,182,169)}.fl{fill:rgb(10,41,37)}.c1l{fill:rgb(14,53,49)}.c2l{fill:rgb(19,93,81)}.c3l{fill:rgb(26,123,111)}.c4l{fill:rgb(55,136,123)}.c5l{fill:rgb(89,143,132)}.s1{stop-color:#12554d}.s2{stop-color:#062f2b}.bd{stroke:#1fbfa3}.tx{fill:#d9fff6}.mu{fill:#5fd6c0}.ac{fill:#5eead4}}.tw{transform-box:fill-box;transform-origin:50% 100%;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes rise{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
 @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}.dot{animation:pulse 2.4s ease-in-out infinite}
@@ -6,9 +6,9 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset="1"/></linearGradient></defs>
 <rect x="1" y="1" width="898" height="478" rx="22" fill="url(#bg)" class="bd" stroke-width="1"/>
 <text x="36" y="48" class="ac" font-size="11" letter-spacing="3.3">CONTRIBUTION CITY</text>
-<text x="36" y="98" class="tx" font-size="44" font-weight="700">444</text>
+<text x="36" y="98" class="tx" font-size="44" font-weight="700">454</text>
 <text x="36" y="124" class="mu" font-size="14">contributions in the last year</text>
-<text x="36" y="158" class="tx" font-size="13" font-weight="600">138 active days</text>
+<text x="36" y="158" class="tx" font-size="13" font-weight="600">139 active days</text>
 <text x="36" y="178" class="tx" font-size="13" font-weight="600">Busiest day: 14</text>
 <polygon class="fl" points="321.1,121.0 330.0,126.2 330.0,124.2 321.1,119.0"/><polygon class="fr" points="338.9,121.0 330.0,126.2 330.0,124.2 338.9,119.0"/><polygon class="ft" points="330.0,113.8 338.9,119.0 330.0,124.2 321.1,119.0"/>
 <polygon class="fl" points="310.7,127.0 319.6,132.2 319.6,130.2 310.7,125.0"/><polygon class="fr" points="328.5,127.0 319.6,132.2 319.6,130.2 328.5,125.0"/><polygon class="ft" points="319.6,119.8 328.5,125.0 319.6,130.2 310.7,125.0"/>
@@ -365,11 +365,12 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 <g class="tw" style="animation-delay:1.52s"><polygon class="c1l" points="788.7,439.0 797.6,444.2 797.6,427.2 788.7,422.0"/><polygon class="c1r" points="806.6,439.0 797.6,444.2 797.6,427.2 806.6,422.0"/><polygon class="c1t" points="797.6,416.8 806.6,422.0 797.6,427.2 788.7,422.0"/></g>
 <g class="tw" style="animation-delay:1.54s"><polygon class="c2l" points="809.5,439.0 818.4,444.2 818.4,422.2 809.5,417.0"/><polygon class="c2r" points="827.4,439.0 818.4,444.2 818.4,422.2 827.4,417.0"/><polygon class="c2t" points="818.4,411.8 827.4,417.0 818.4,422.2 809.5,417.0"/></g>
 <g class="tw" style="animation-delay:1.55s"><polygon class="c3l" points="830.3,439.0 839.2,444.2 839.2,397.2 830.3,392.0"/><polygon class="c3r" points="848.1,439.0 839.2,444.2 839.2,397.2 848.1,392.0"/><polygon class="c3t" points="839.2,386.8 848.1,392.0 839.2,397.2 830.3,392.0"/></g>
-<polygon class="fl" points="851.1,439.0 860.0,444.2 860.0,442.2 851.1,437.0"/><polygon class="fr" points="868.9,439.0 860.0,444.2 860.0,442.2 868.9,437.0"/><polygon class="ft" points="860.0,431.8 868.9,437.0 860.0,442.2 851.1,437.0"/>
+<g class="tw" style="animation-delay:1.57s"><polygon class="c3l" points="851.1,439.0 860.0,444.2 860.0,392.2 851.1,387.0"/><polygon class="c3r" points="868.9,439.0 860.0,444.2 860.0,392.2 868.9,387.0"/><polygon class="c3t" points="860.0,381.8 868.9,387.0 860.0,392.2 851.1,387.0"/></g>
 <polygon class="fl" points="757.5,445.0 766.5,450.2 766.5,448.2 757.5,443.0"/><polygon class="fr" points="775.4,445.0 766.5,450.2 766.5,448.2 775.4,443.0"/><polygon class="ft" points="766.5,437.8 775.4,443.0 766.5,448.2 757.5,443.0"/>
 <g class="tw" style="animation-delay:1.53s"><polygon class="c2l" points="778.3,445.0 787.2,450.2 787.2,423.2 778.3,418.0"/><polygon class="c2r" points="796.2,445.0 787.2,450.2 787.2,423.2 796.2,418.0"/><polygon class="c2t" points="787.2,412.8 796.2,418.0 787.2,423.2 778.3,418.0"/></g>
 <polygon class="fl" points="799.1,445.0 808.0,450.2 808.0,448.2 799.1,443.0"/><polygon class="fr" points="817.0,445.0 808.0,450.2 808.0,448.2 817.0,443.0"/><polygon class="ft" points="808.0,437.8 817.0,443.0 808.0,448.2 799.1,443.0"/>
 <g class="tw" style="animation-delay:1.57s"><polygon class="c1l" points="819.9,445.0 828.8,450.2 828.8,443.2 819.9,438.0"/><polygon class="c1r" points="837.8,445.0 828.8,450.2 828.8,443.2 837.8,438.0"/><polygon class="c1t" points="828.8,432.8 837.8,438.0 828.8,443.2 819.9,438.0"/></g>
+<polygon class="fl" points="840.7,445.0 849.6,450.2 849.6,448.2 840.7,443.0"/><polygon class="fr" points="858.5,445.0 849.6,450.2 849.6,448.2 858.5,443.0"/><polygon class="ft" points="849.6,437.8 858.5,443.0 849.6,448.2 840.7,443.0"/>
 <g class="tw" style="animation-delay:1.54s"><polygon class="c2l" points="767.9,451.0 776.9,456.2 776.9,419.2 767.9,414.0"/><polygon class="c2r" points="785.8,451.0 776.9,456.2 776.9,419.2 785.8,414.0"/><polygon class="c2t" points="776.9,408.8 785.8,414.0 776.9,419.2 767.9,414.0"/></g>
 <polygon class="fl" points="788.7,451.0 797.6,456.2 797.6,454.2 788.7,449.0"/><polygon class="fr" points="806.6,451.0 797.6,456.2 797.6,454.2 806.6,449.0"/><polygon class="ft" points="797.6,443.8 806.6,449.0 797.6,454.2 788.7,449.0"/>
 <polygon class="fl" points="809.5,451.0 818.4,456.2 818.4,454.2 809.5,449.0"/><polygon class="fr" points="827.4,451.0 818.4,456.2 818.4,454.2 827.4,449.0"/><polygon class="ft" points="818.4,443.8 827.4,449.0 818.4,454.2 809.5,449.0"/>
@@ -378,5 +379,5 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 <polygon class="fl" points="788.7,463.0 797.6,468.2 797.6,466.2 788.7,461.0"/><polygon class="fr" points="806.6,463.0 797.6,468.2 797.6,466.2 806.6,461.0"/><polygon class="ft" points="797.6,455.8 806.6,461.0 797.6,466.2 788.7,461.0"/>
 <circle cx="40" cy="438" r="3" class="ac dot"/>
 <text x="52" y="442" class="ac" font-size="12" font-weight="600">@Farhan0140</text>
-<text x="864" y="442" text-anchor="end" class="mu" font-size="10">updated 2026-12-07</text>
+<text x="864" y="442" text-anchor="end" class="mu" font-size="10">updated 2026-12-08</text>
 </svg>
