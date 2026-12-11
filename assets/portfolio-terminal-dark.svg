@@ -6,13 +6,13 @@
 <path d="M.5,12.5 a12,12 0 0 1 12,-12 H757.5 a12,12 0 0 1 12,12 V44 H.5z" class="bar"/><path d="M.5,44 H769.5" class="bd" stroke-width="1" fill="none"/>
 <circle cx="26" cy="22" r="5.5" fill="#ef4444"/><circle cx="46" cy="22" r="5.5" fill="#f59e0b"/><circle cx="66" cy="22" r="5.5" fill="#22c55e"/>
 <text x="385" y="26" text-anchor="middle" class="mu" font-size="11.5">farhan@portfolio: ~/web</text>
-<text x="746" y="26" text-anchor="end" class="mu" font-size="10">checked 2026-12-10</text>
+<text x="746" y="26" text-anchor="end" class="mu" font-size="10">checked 2026-12-11</text>
 <g clip-path="url(#k0)"><text x="24" y="82" xml:space="preserve" class="m" font-size="13" textLength="62.4" lengthAdjust="spacing"><tspan class="pr">$ </tspan><tspan class="cm">whoami</tspan></text></g>
 <g clip-path="url(#k1)"><text x="24" y="104" xml:space="preserve" class="m" font-size="13" textLength="93.6" lengthAdjust="spacing" font-weight="700"><tspan class="nm">Farhan Nadim</tspan></text></g>
 <g clip-path="url(#k2)"><text x="24" y="126" xml:space="preserve" class="m" font-size="13" textLength="109.2" lengthAdjust="spacing"><tspan class="pr">$ </tspan><tspan class="cm">cat role.txt</tspan></text></g>
 <g clip-path="url(#k3)"><text x="24" y="148" xml:space="preserve" class="m" font-size="13" textLength="241.8" lengthAdjust="spacing" font-weight="700"><tspan class="tg">Software Engineer in the making</tspan></text></g>
 <g clip-path="url(#k4)"><text x="24" y="170" xml:space="preserve" class="m" font-size="13" textLength="382.2" lengthAdjust="spacing"><tspan class="pr">$ </tspan><tspan class="cm">curl -sI portfolio-ten-xi-f5y73tieib.vercel.app</tspan></text></g>
-<g clip-path="url(#k5)"><text x="24" y="192" xml:space="preserve" class="m" font-size="13" textLength="202.8" lengthAdjust="spacing" font-weight="700"><tspan fill="#22c55e">HTTP/2 200  ●  LIVE  389ms</tspan></text></g>
+<g clip-path="url(#k5)"><text x="24" y="192" xml:space="preserve" class="m" font-size="13" textLength="202.8" lengthAdjust="spacing" font-weight="700"><tspan fill="#22c55e">HTTP/2 200  ●  LIVE  150ms</tspan></text></g>
 <g clip-path="url(#k6)"><text x="24" y="214" xml:space="preserve" class="m" font-size="13" textLength="109.2" lengthAdjust="spacing"><tspan class="pr">$ </tspan><tspan class="cm">cat about.md</tspan></text></g>
 <g clip-path="url(#k7)"><text x="24" y="236" xml:space="preserve" class="m" font-size="13" textLength="670.8" lengthAdjust="spacing"><tspan class="ds">CSE student and future software engineer. I build IoT projects, ship web apps with Go,</tspan></text></g>
 <g clip-path="url(#k8)"><text x="24" y="258" xml:space="preserve" class="m" font-size="13" textLength="561.6" lengthAdjust="spacing"><tspan class="ds">Django and React, and have solved 700+ competitive programming problems.</tspan></text></g>
