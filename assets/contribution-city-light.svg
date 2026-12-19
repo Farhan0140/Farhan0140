@@ -380,7 +380,8 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
 <polygon class="fl" points="819.9,457.0 828.8,462.2 828.8,460.2 819.9,455.0"/><polygon class="fr" points="837.8,457.0 828.8,462.2 828.8,460.2 837.8,455.0"/><polygon class="ft" points="828.8,449.8 837.8,455.0 828.8,460.2 819.9,455.0"/>
 <g class="tw" style="animation-delay:1.60s"><polygon class="c2l" points="788.7,463.0 797.6,468.2 797.6,450.6 788.7,445.4"/><polygon class="c2r" points="806.6,463.0 797.6,468.2 797.6,450.6 806.6,445.4"/><polygon class="c2t" points="797.6,440.2 806.6,445.4 797.6,450.6 788.7,445.4"/></g>
 <polygon class="fl" points="809.5,463.0 818.4,468.2 818.4,466.2 809.5,461.0"/><polygon class="fr" points="827.4,463.0 818.4,468.2 818.4,466.2 827.4,461.0"/><polygon class="ft" points="818.4,455.8 827.4,461.0 818.4,466.2 809.5,461.0"/>
+<polygon class="fl" points="799.1,469.0 808.0,474.2 808.0,472.2 799.1,467.0"/><polygon class="fr" points="817.0,469.0 808.0,474.2 808.0,472.2 817.0,467.0"/><polygon class="ft" points="808.0,461.8 817.0,467.0 808.0,472.2 799.1,467.0"/>
 <circle cx="40" cy="438" r="3" class="ac dot"/>
 <text x="52" y="442" class="ac" font-size="12" font-weight="600">@Farhan0140</text>
-<text x="864" y="442" text-anchor="end" class="mu" font-size="10">updated 2026-12-18</text>
+<text x="864" y="442" text-anchor="end" class="mu" font-size="10">updated 2026-12-19</text>
 </svg>
