@@ -21,6 +21,6 @@
 <text x="132" y="122" class="ac" font-size="14.5" font-weight="700">Software Engineer in the making</text>
 <text x="132" y="150" class="tx" font-size="12.5" opacity=".85">CSE student and future software engineer. I build IoT projects, ship web apps</text><text x="132" y="167" class="tx" font-size="12.5" opacity=".85">with Go, Django and React, and have solved 700+ competitive programming</text><text x="132" y="184" class="tx" font-size="12.5" opacity=".85">problems.</text>
 <g class="bt"><rect x="560" y="176" width="182" height="38" rx="19" class="ac"/><text x="651" y="200" text-anchor="middle" class="ab" font-size="13" font-weight="800">Visit portfolio →</text></g>
-<text x="132" y="212" class="mu m" font-size="10">PORTFOLIO · checked 2026-12-26</text>
+<text x="132" y="212" class="mu m" font-size="10">PORTFOLIO · checked 2026-12-27</text>
 <g clip-path="url(#cc)"><rect y="0" width="90" height="230" fill="url(#sc)"><animateTransform attributeName="transform" type="translate" values="-90 0;770 0" dur="6s" repeatCount="indefinite"/></rect></g>
 </svg>
